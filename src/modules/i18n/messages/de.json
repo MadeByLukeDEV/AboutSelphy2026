@@ -150,6 +150,8 @@
         "notConfigured": "Nicht eingerichtet: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET und TOKEN_ENCRYPTION_KEY fehlen.",
         "notConnected": "Nicht verbunden.",
         "connected": "Verbunden von {name} am {date}.",
+        "reconnectNeeded": "Neu verbinden nötig: Google lehnt die gespeicherte Anmeldung seit {date} ab. Die Publikumsdaten werden nicht aktualisiert. „Neu verbinden“ nutzen (Admins).",
+        "noAlert": "Kein Discord-Hinweis eingerichtet: ALERT_DISCORD_WEBHOOK_URL auf dem Server setzen, um eine Nachricht zu bekommen, wenn diese Verbindung abbricht.",
         "channelMismatch": "Mit einem anderen Kanal als YOUTUBE_CHANNEL_ID verbunden. Bitte neu verbinden.",
         "connect": "YouTube verbinden",
         "reconnect": "Neu verbinden",

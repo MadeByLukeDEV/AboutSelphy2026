@@ -1,6 +1,6 @@
 import "server-only";
 import { revalidateTag } from "next/cache";
-import { PlatformError } from "@/lib/platforms/errors";
+import { PlatformError, ReconnectRequiredError } from "@/lib/platforms/errors";
 import {
   getFollowerTotal,
   getLiveStream,
@@ -16,6 +16,7 @@ import {
 } from "@/lib/platforms/youtube";
 import { env } from "@/lib/env";
 import { fillMissingGameArt } from "@/modules/profile";
+import { getBreakage, recordBreakage } from "./analytics-breakage";
 import * as repo from "./repository";
 import { STATS_CACHE_TAG } from "./cache";
 import { isYoutubeAnalyticsConnected, syncDemographics } from "./youtube-analytics";
@@ -32,6 +33,8 @@ const MINUTE = 60_000;
 const HOURLY = 55 * MINUTE;
 /** Recent-video averages daily (2 YouTube quota units). */
 const DAILY = 23 * 60 * MINUTE;
+/** A dead YouTube Analytics login is retried hourly, not on every run. */
+const RECONNECT_RETRY = 55 * MINUTE;
 /** A live sample counts only if the previous one is at least this old. */
 const MIN_SAMPLE_GAP = 4 * MINUTE;
 
@@ -129,10 +132,26 @@ async function syncYoutubeMedia(): Promise<string> {
 
 // Audience demographics (YouTube Analytics, owner OAuth), daily. The
 // "demographics" snapshot (value = rows stored) is the "last synced" marker,
-// so a period without data isn't retried every 5 minutes.
-async function syncYoutubeDemographics(): Promise<string> {
+// so a period without data isn't retried every 5 minutes. A dead login fails
+// the run once an hour; "Sync now" always tries.
+async function syncYoutubeDemographics(trigger: SyncTrigger): Promise<string> {
   if (!(await isDue("youtube", "demographics", DAILY))) return "youtube demographics: fresh";
-  const rows = await syncDemographics();
+  const broken = await getBreakage();
+  if (broken && trigger === "cron" && Date.now() - broken.lastAttempt.getTime() < RECONNECT_RETRY) {
+    return `youtube demographics: waiting for reconnect (failing since ${broken.since.toISOString().slice(0, 10)})`;
+  }
+  let rows: number;
+  try {
+    rows = await syncDemographics();
+  } catch (error) {
+    if (error instanceof ReconnectRequiredError) {
+      // The sync error is the one to report, even if recording it fails.
+      await recordBreakage(error.message).catch((e) =>
+        console.error("[stats] recording the analytics failure failed", errorInfo(e, { message: true })),
+      );
+    }
+    throw error;
+  }
   await repo.insertSnapshots([{ platform: "youtube", metric: "demographics", value: rows }]);
   return rows ? `youtube demographics: ${rows} shares` : "youtube demographics: no data";
 }
@@ -183,7 +202,7 @@ export async function runSync(trigger: SyncTrigger): Promise<SyncResult> {
   }
 
   if (await isYoutubeAnalyticsConnected()) {
-    ok = (await step("youtube demographics", syncYoutubeDemographics, steps)) && ok;
+    ok = (await step("youtube demographics", () => syncYoutubeDemographics(trigger), steps)) && ok;
   }
 
   await repo.finishRun(run.id, ok, steps.join("; "));

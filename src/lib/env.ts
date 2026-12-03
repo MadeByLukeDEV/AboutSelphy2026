@@ -58,6 +58,10 @@ const schema = z.object({
     .string()
     .regex(/^[a-f0-9]{64}$/, "64 lowercase hex chars (32 bytes)")
     .optional(),
+  // Optional Discord webhook for owner alerts (a dead YouTube Analytics
+  // login). Use a private channel, not the public schedule one. Checked at
+  // use, so a typo can't take the site down.
+  ALERT_DISCORD_WEBHOOK_URL: z.string().optional(),
   // Bearer token for POST /api/cron/stats. Plain hex, >= 32 chars. Without it
   // the cron route refuses every request (fails closed).
   CRON_SECRET: z

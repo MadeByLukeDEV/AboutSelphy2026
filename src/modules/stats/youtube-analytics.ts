@@ -3,7 +3,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
 import { env, siteUrl } from "@/lib/env";
 import { errorInfo } from "@/lib/log";
-import { PlatformError } from "@/lib/platforms/errors";
+import { ReconnectRequiredError } from "@/lib/platforms/errors";
 import {
   ANALYTICS_SCOPE,
   analyticsPeriod,
@@ -16,6 +16,7 @@ import {
   verifyChannelAccess,
 } from "@/lib/platforms/youtube-analytics";
 import { decryptToken, encryptToken } from "@/lib/security/token-cipher";
+import { getBreakage } from "./analytics-breakage";
 import { STATS_CACHE_TAG } from "./cache";
 import * as repo from "./repository";
 
@@ -123,13 +124,13 @@ async function accessToken() {
   const connection = await repo.findYoutubeConnection();
   if (!connection) return null;
   if (connection.channelId !== env().YOUTUBE_CHANNEL_ID) {
-    throw new PlatformError("youtube", "analytics connected to a different channel (connect again)");
+    throw new ReconnectRequiredError("youtube", "analytics connected to a different channel (connect again)");
   }
   let refreshToken: string;
   try {
     refreshToken = decryptToken(connection.encryptedRefreshToken, TOKEN_PURPOSE);
   } catch {
-    throw new PlatformError("youtube", "stored analytics token unreadable (key changed? connect again)");
+    throw new ReconnectRequiredError("youtube", "stored analytics token unreadable (key changed? connect again)");
   }
   return refreshAccessToken(refreshToken);
 }
@@ -180,8 +181,11 @@ export async function setShowDemographics(show: boolean) {
 
 /** Uncached, for /admin/stats. */
 export async function getYoutubeAnalyticsStatus() {
-  const connection = await repo.findYoutubeConnection();
+  const [connection, breakage] = await Promise.all([repo.findYoutubeConnection(), getBreakage()]);
   return {
+    /** Since when the stored login has been refused; null while it works. */
+    brokenSince: breakage?.since ?? null,
+    alertConfigured: Boolean(env().ALERT_DISCORD_WEBHOOK_URL),
     configured: isYoutubeAnalyticsConfigured(),
     connection: connection
       ? {

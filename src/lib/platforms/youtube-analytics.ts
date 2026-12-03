@@ -1,7 +1,7 @@
 import "server-only";
 import { env } from "@/lib/env";
 import { isTokenCipherConfigured } from "@/lib/security/token-cipher";
-import { PlatformError } from "./errors";
+import { PlatformError, ReconnectRequiredError } from "./errors";
 
 // Google OAuth (authorization code + PKCE, offline access) and the YouTube
 // Analytics API v2 for the channel owner's audience demographics. The only
@@ -74,12 +74,10 @@ async function tokenRequest(params: Record<string, string>): Promise<TokenRespon
     // never echoes the secret or the token.
     const body = (await res.json().catch(() => ({}))) as { error?: unknown };
     const code = typeof body.error === "string" ? body.error.slice(0, 40) : "unknown";
-    throw new PlatformError(
-      "youtube",
-      code === "invalid_grant"
-        ? "analytics authorization expired or revoked (connect again)"
-        : `token request failed (${res.status} ${code})`,
-    );
+    if (code === "invalid_grant") {
+      throw new ReconnectRequiredError("youtube", "analytics authorization expired or revoked (connect again)");
+    }
+    throw new PlatformError("youtube", `token request failed (${res.status} ${code})`);
   }
   return (await res.json()) as TokenResponse;
 }

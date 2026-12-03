@@ -16,6 +16,14 @@ export function latestSnapshot(platform: StatPlatform, metric: string) {
   });
 }
 
+/** Snapshots of one metric newer than `after`, oldest first. */
+export function snapshotsAfter(platform: StatPlatform, metric: string, after: Date) {
+  return prisma.statSnapshot.findMany({
+    where: { platform, metric, capturedAt: { gt: after } },
+    orderBy: { capturedAt: "asc" },
+  });
+}
+
 export function insertSnapshots(
   rows: Array<{ platform: StatPlatform; metric: string; value: number }>,
 ) {

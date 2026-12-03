@@ -113,6 +113,15 @@ export async function postWebhookMessage(
   return String(message.id);
 }
 
+/** Posts a plain text message that pings nobody. */
+export async function postWebhookText(webhookUrl: string, content: string): Promise<void> {
+  await call(webhookUrl, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
+  });
+}
+
 /**
  * Replaces a message's embeds and image (the old attachment is dropped).
  * messageGone if it was deleted in Discord.

@@ -198,6 +198,17 @@ export default async function AdminStatsPage({ searchParams }: PageProps<"/admin
                   })
                 : ty("notConnected")}
             </p>
+            {analytics.brokenSince && (
+              <p
+                role="alert"
+                className="rounded-lg border border-destructive/40 p-3 font-medium text-destructive"
+              >
+                {ty("reconnectNeeded", { date: when(analytics.brokenSince) })}
+              </p>
+            )}
+            {!analytics.alertConfigured && (
+              <p className="text-muted-foreground">{ty("noAlert")}</p>
+            )}
             {analytics.connection && !analytics.connection.channelMatches && (
               <p className="text-destructive">{ty("channelMismatch")}</p>
             )}

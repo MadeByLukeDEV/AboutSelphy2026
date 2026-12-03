@@ -10,3 +10,9 @@ export class PlatformError extends Error {
     this.name = "PlatformError";
   }
 }
+
+/**
+ * The stored authorization is dead: retrying can't fix it, someone has to
+ * connect the account again.
+ */
+export class ReconnectRequiredError extends PlatformError {}
