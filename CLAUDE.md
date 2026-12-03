@@ -1214,6 +1214,20 @@ SEO and security are built into every phase, not saved for the end.
     memo key. Labels and percent text come from `audienceLabeller(locale)` /
     `shareText()` in `stats/demographic-labels.ts`, shared with the page.
     Checked: en and de both render as one page.
+- [ ] **Dead YouTube Analytics login** (built 2026-12-03, branch
+      `fix_youtube-analytics-reconnect`, merged; not yet checked live)
+  - The logins of 09-29, 10-09 and 11-15 each ended with `invalid_grant`
+    about 7 days after connecting (from `SyncRun`), which is what "Testing"
+    consent screens do. The user says it is "In production"; the connect of
+    2026-12-03 00:28 UTC has to survive the sync around 12-10 18:15 UTC.
+  - `ReconnectRequiredError` (`invalid_grant`, other channel, unreadable
+    token): each failed attempt is a `youtube/demographicsAuthFail` snapshot
+    (value 1 = that attempt delivered the alert), no migration. Cron retries
+    hourly, "Sync now" always. `/admin/stats` warns with the first failure's
+    date. One Discord message per breakage to the optional
+    `ALERT_DISCORD_WEBHOOK_URL` (private channel), only from the live site
+    (`src/lib/live-site.ts`, shared with the schedule guard).
+
 - [ ] Schedule v2 (started 2026-10-05). The user's rule: **three steps, and
       the next one only starts after they approved the previous one live on
       the main site.** Never begin a step early.
