@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { PageTransition } from "@/components/motion/page-transition";
 import { localeAlternates, type Locale } from "@/modules/i18n";
-import { getLegal, Markdown } from "@/modules/legal";
+import { getImprint, Markdown } from "@/modules/legal";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/imprint">): Promise<Metadata> {
   const locale = (await params).locale as Locale;
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/imprint"
 export default async function ImprintPage({ params }: PageProps<"/[locale]/imprint">) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  const legal = await getLegal(locale);
+  const legal = await getImprint(locale);
   if (!legal) notFound();
   const t = await getTranslations("Legal");
   const format = await getFormatter();
@@ -51,11 +51,11 @@ export default async function ImprintPage({ params }: PageProps<"/[locale]/impri
             <dt className="text-muted-foreground">{t("address")}</dt>
             <dd>
               <address className="not-italic">
-                {operator.street}
+                {operator.address.street}
                 <br />
-                {operator.postalCode} {operator.city}
+                {operator.address.postalCode} {operator.address.city}
                 <br />
-                {operator.country}
+                {operator.address.country}
               </address>
             </dd>
             <dt className="text-muted-foreground">{t("email")}</dt>
@@ -72,7 +72,7 @@ export default async function ImprintPage({ params }: PageProps<"/[locale]/impri
             )}
           </dl>
         </section>
-        {legal.imprintExtra && <Markdown source={legal.imprintExtra} />}
+        {legal.extra && <Markdown source={legal.extra} />}
         <p className="text-sm text-muted-foreground">
           {t("updated", { date: format.dateTime(legal.updatedAt, { dateStyle: "long" }) })}
         </p>

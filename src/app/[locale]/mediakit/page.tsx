@@ -12,7 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { localeAlternates, type Locale } from "@/modules/i18n";
 import { clientMessages } from "@/modules/i18n/client-messages";
 import { isTurnstileConfigured, TURNSTILE_ACTION } from "@/modules/inquiries";
-import { isLegalPublished } from "@/modules/legal";
+import { getPublishedLegalPages } from "@/modules/legal";
 import { LazyInquiryForm } from "@/modules/inquiries/components/lazy-inquiry-form";
 import {
   AudienceSummary,
@@ -135,7 +135,7 @@ export default async function MediaKitPage({
                 siteKey={siteKey}
                 action={TURNSTILE_ACTION}
                 nonce={nonce}
-                privacyHref={(await isLegalPublished()) ? `/${locale}/privacy` : undefined}
+                privacyHref={(await getPublishedLegalPages()).privacy ? `/${locale}/privacy` : undefined}
               />
             </NextIntlClientProvider>
           ) : (

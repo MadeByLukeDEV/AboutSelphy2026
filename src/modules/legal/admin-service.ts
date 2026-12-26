@@ -18,5 +18,6 @@ export async function getLegalForEdit(): Promise<LegalInput> {
     privacyEn: row?.privacyEn ?? "",
     privacyDe: row?.privacyDe ?? "",
     published: row?.published ?? false,
+    privacyPublished: row?.privacyPublished ?? false,
   };
 }

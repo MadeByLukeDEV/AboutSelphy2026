@@ -652,21 +652,20 @@
       }
     },
     "legal": {
-      "intro": "The legal notice (Impressum) is built from the operator details below; the privacy policy is your text. Nothing is public until you switch on “Publish”, and publishing is blocked while details are missing or a TODO: marker from the draft is left.",
+      "intro": "The legal notice (Impressum) is built from the operator details below; the privacy policy is your text. Each page has its own “Publish” switch and stays hidden until you switch it on. Publishing is blocked while something it needs is missing or a TODO: marker from the draft is left.",
       "adminOnly": "Only admins can change the legal pages.",
       "operatorHeading": "Operator",
-      "operatorHint": "Shown in the legal notice and as the controller in the privacy policy. Austrian law requires your name, a postal address and an email address.",
+      "operatorHint": "Your name and email address are shown on both pages. The postal address is only shown once the legal notice is published. Austrian law requires it there.",
       "imprintHeading": "Extra legal notice text",
       "imprintHint": "Optional Markdown shown under the details, e.g. the basic direction of the website (“grundlegende Richtung”) under § 25 MedienG.",
       "privacyHeading": "Privacy policy",
       "privacyHint": "Markdown: ## for headings, - for lists, [text](https://…) for links. HTML is not rendered. Replace every TODO: in the draft before publishing.",
       "todosLeft": "{count, plural, one {# TODO: left in the privacy policy} other {# TODO: left in the privacy policy}}",
-      "published": "Publish the legal notice and privacy policy",
-      "publishedHint": "Adds the footer links and the privacy link at the inquiry form.",
+      "published": "Publish the legal notice",
+      "publishedHint": "Needs the full postal address, which then also appears in the privacy policy.",
       "save": "Save",
       "saving": "Saving…",
       "saved": "Saved",
-      "savedPublished": "Saved and published",
       "fields": {
         "operatorName": "Full name",
         "street": "Street and number",
@@ -689,7 +688,9 @@
         "invalidPhone": "Digits, spaces, +, -, / and brackets only",
         "requiredToPublish": "Required before publishing",
         "todoLeft": "Replace every TODO: before publishing"
-      }
+      },
+      "privacyPublished": "Publish the privacy policy",
+      "privacyPublishedHint": "Needs only your name, email address and the text in both languages. Adds the link in the footer and at the inquiry form."
     }
   },
   "Streams": {
@@ -1076,7 +1077,7 @@
         },
         "form": {
           "title": "Fill in and publish",
-          "body": "Operator details plus the privacy text in both languages. Publishing is blocked while a field is empty or a text still contains “TODO:”."
+          "body": "Operator details plus the privacy text in both languages. The legal notice and the privacy policy are published separately, and only when nothing they need is missing and no “TODO:” is left."
         }
       }
     },
@@ -1228,8 +1229,8 @@
         "intro": "Imprint and privacy policy of the website.",
         "topics": {
           "status": {
-            "title": "Not published yet",
-            "body": "The pages stay hidden until the operator details are filled in and every “TODO:” in the texts is replaced. Then they can be published here."
+            "title": "Publishing",
+            "body": "Each page stays hidden until you publish it here. The privacy policy needs your name, email address and a text without “TODO:” in both languages. The legal notice also needs the postal address."
           }
         }
       }

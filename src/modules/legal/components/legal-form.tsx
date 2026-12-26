@@ -13,10 +13,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { saveLegalAction } from "../actions";
 import { legalInputSchema, TODO_MARKER, type LegalInput } from "../schema";
 
-type Field = keyof Omit<LegalInput, "published">;
+type Field = keyof Omit<LegalInput, "published" | "privacyPublished">;
 
 // Operator details (the Impressum is built from them), extra Impressum
-// text and the privacy policy per language, plus the publish switch.
+// text and the privacy policy per language, plus a publish switch per page.
 // The shared schema blocks publishing while details are missing or a
 // TODO marker from the draft is left; the server re-checks everything.
 export function LegalForm({ initial }: { initial: LegalInput }) {
@@ -36,7 +36,7 @@ export function LegalForm({ initial }: { initial: LegalInput }) {
       const result = await saveLegalAction(values);
       if (result.ok) {
         form.reset(result.legal);
-        toast.success(result.legal.published ? t("savedPublished") : t("saved"));
+        toast.success(t("saved"));
       } else {
         toast.error(t(`errors.${result.error}`));
       }
@@ -64,6 +64,28 @@ export function LegalForm({ initial }: { initial: LegalInput }) {
       />
       <FieldError errors={messageFor(errors[name]?.message)} />
     </Field>
+  );
+
+  const publishSwitch = (name: "published" | "privacyPublished") => (
+    <div className="flex flex-col gap-1">
+      <Field orientation="horizontal">
+        <Controller
+          control={form.control}
+          name={name}
+          render={({ field }) => (
+            <Switch
+              id={name}
+              aria-describedby={`${name}-hint`}
+              checked={field.value}
+              onCheckedChange={field.onChange}
+              onBlur={field.onBlur}
+            />
+          )}
+        />
+        <FieldLabel htmlFor={name}>{t(name)}</FieldLabel>
+      </Field>
+      <FieldDescription id={`${name}-hint`}>{t(`${name}Hint`)}</FieldDescription>
+    </div>
   );
 
   return (
@@ -118,17 +140,8 @@ export function LegalForm({ initial }: { initial: LegalInput }) {
       </section>
 
       <section className="flex flex-col gap-4 rounded-xl border bg-background p-4">
-        <Field orientation="horizontal">
-          <Controller
-            control={form.control}
-            name="published"
-            render={({ field }) => (
-              <Switch id="published" checked={field.value} onCheckedChange={field.onChange} onBlur={field.onBlur} />
-            )}
-          />
-          <FieldLabel htmlFor="published">{t("published")}</FieldLabel>
-        </Field>
-        <FieldDescription>{t("publishedHint")}</FieldDescription>
+        {publishSwitch("privacyPublished")}
+        {publishSwitch("published")}
         <div>
           <Button type="submit" disabled={isPending}>
             {isPending ? t("saving") : t("save")}

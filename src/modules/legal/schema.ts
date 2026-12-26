@@ -36,18 +36,28 @@ export const legalInputSchema = z
     privacyEn: text(LEGAL_LIMITS.privacy),
     privacyDe: text(LEGAL_LIMITS.privacy),
     published: z.boolean(),
+    privacyPublished: z.boolean(),
   })
-  // Publishing needs everything the Impressum requires and a finished
-  // privacy policy (no TODO markers left from the draft).
+  // The two pages go public separately, each with its own requirements: the
+  // Impressum needs the full postal address, the privacy policy only a name
+  // and email address plus a finished text (no TODO markers left).
   .superRefine((value, ctx) => {
-    if (!value.published) return;
-    for (const field of ["operatorName", "street", "postalCode", "city", "country", "email"] as const) {
+    const required = new Set<keyof typeof value>();
+    const finished = new Set<"privacyEn" | "privacyDe" | "imprintExtraEn" | "imprintExtraDe">();
+    if (value.published) {
+      for (const field of ["operatorName", "street", "postalCode", "city", "country", "email"] as const) {
+        required.add(field);
+      }
+      finished.add("imprintExtraEn").add("imprintExtraDe");
+    }
+    if (value.privacyPublished) {
+      for (const field of ["operatorName", "email", "privacyEn", "privacyDe"] as const) required.add(field);
+      finished.add("privacyEn").add("privacyDe");
+    }
+    for (const field of required) {
       if (!value[field]) ctx.addIssue({ code: "custom", path: [field], message: "requiredToPublish" });
     }
-    for (const field of ["privacyEn", "privacyDe", "imprintExtraEn", "imprintExtraDe"] as const) {
-      if (field.startsWith("privacy") && !value[field]) {
-        ctx.addIssue({ code: "custom", path: [field], message: "requiredToPublish" });
-      }
+    for (const field of finished) {
       if (value[field].includes(TODO_MARKER)) {
         ctx.addIssue({ code: "custom", path: [field], message: "todoLeft" });
       }

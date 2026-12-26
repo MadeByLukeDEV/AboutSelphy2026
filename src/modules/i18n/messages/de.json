@@ -652,21 +652,20 @@
       }
     },
     "legal": {
-      "intro": "Das Impressum wird aus den Betreiberangaben unten erstellt, die Datenschutzerklärung ist dein Text. Öffentlich wird erst etwas, wenn du „Veröffentlichen“ einschaltest – und das geht nur, wenn alle Angaben da sind und kein TODO: aus dem Entwurf übrig ist.",
+      "intro": "Das Impressum wird aus den Betreiberangaben unten erstellt, die Datenschutzerklärung ist dein Text. Jede Seite hat ihren eigenen Schalter „veröffentlichen“ und bleibt verborgen, bis du ihn einschaltest. Das geht nur, wenn alle nötigen Angaben da sind und kein TODO: aus dem Entwurf übrig ist.",
       "adminOnly": "Nur Admins können die rechtlichen Seiten ändern.",
       "operatorHeading": "Betreiber",
-      "operatorHint": "Erscheint im Impressum und als Verantwortlicher in der Datenschutzerklärung. In Österreich sind Name, Postanschrift und E-Mail-Adresse Pflicht.",
+      "operatorHint": "Name und E-Mail-Adresse erscheinen auf beiden Seiten. Die Postanschrift wird erst angezeigt, wenn das Impressum veröffentlicht ist. Dort ist sie in Österreich Pflicht.",
       "imprintHeading": "Zusätzlicher Impressumstext",
       "imprintHint": "Optionales Markdown unter den Angaben, z. B. die grundlegende Richtung der Website nach § 25 MedienG.",
       "privacyHeading": "Datenschutzerklärung",
       "privacyHint": "Markdown: ## für Überschriften, - für Listen, [Text](https://…) für Links. HTML wird nicht dargestellt. Ersetze vor dem Veröffentlichen jedes TODO: im Entwurf.",
       "todosLeft": "{count, plural, one {# TODO: in der Datenschutzerklärung übrig} other {# TODO: in der Datenschutzerklärung übrig}}",
-      "published": "Impressum und Datenschutzerklärung veröffentlichen",
-      "publishedHint": "Fügt die Links im Seitenfuß und den Datenschutz-Link beim Anfrageformular hinzu.",
+      "published": "Impressum veröffentlichen",
+      "publishedHint": "Braucht die vollständige Postanschrift, die dann auch in der Datenschutzerklärung steht.",
       "save": "Speichern",
       "saving": "Speichert…",
       "saved": "Gespeichert",
-      "savedPublished": "Gespeichert und veröffentlicht",
       "fields": {
         "operatorName": "Vollständiger Name",
         "street": "Straße und Hausnummer",
@@ -689,7 +688,9 @@
         "invalidPhone": "Nur Ziffern, Leerzeichen, +, -, / und Klammern",
         "requiredToPublish": "Vor dem Veröffentlichen nötig",
         "todoLeft": "Ersetze vor dem Veröffentlichen jedes TODO:"
-      }
+      },
+      "privacyPublished": "Datenschutzerklärung veröffentlichen",
+      "privacyPublishedHint": "Braucht nur Name, E-Mail-Adresse und den Text in beiden Sprachen. Fügt den Link im Seitenfuß und beim Anfrageformular hinzu."
     }
   },
   "Streams": {
@@ -1076,7 +1077,7 @@
         },
         "form": {
           "title": "Ausfüllen und veröffentlichen",
-          "body": "Betreiberdaten und der Datenschutztext in beiden Sprachen. Veröffentlichen geht erst, wenn kein Feld leer ist und kein Text mehr „TODO:“ enthält."
+          "body": "Betreiberdaten und der Datenschutztext in beiden Sprachen. Impressum und Datenschutzerklärung werden getrennt veröffentlicht, und nur, wenn nichts Nötiges fehlt und kein „TODO:“ übrig ist."
         }
       }
     },
@@ -1228,8 +1229,8 @@
         "intro": "Impressum und Datenschutzerklärung der Website.",
         "topics": {
           "status": {
-            "title": "Noch nicht veröffentlicht",
-            "body": "Die Seiten bleiben verborgen, bis die Betreiberdaten eingetragen und alle „TODO:“ in den Texten ersetzt sind. Dann können sie hier veröffentlicht werden."
+            "title": "Veröffentlichen",
+            "body": "Jede Seite bleibt verborgen, bis du sie hier veröffentlichst. Die Datenschutzerklärung braucht Name, E-Mail-Adresse und einen Text ohne „TODO:“ in beiden Sprachen. Das Impressum braucht zusätzlich die Postanschrift."
           }
         }
       }
