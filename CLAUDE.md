@@ -1068,20 +1068,26 @@ SEO and security are built into every phase, not saved for the end.
       SET/GET/INCR/EXPIRE/DEL on it (checked).
     - Legal pages: see "Legal pages" below. The form's privacy note links
       to the policy once it's published.
-- [ ] Legal pages (built 2026-09-29, **on hold by the user's choice**,
-      2026-10-05: they don't want to publish a private address yet and will
-      take their time. Don't push for it; it needs the operator details and
-      the draft's TODO: markers replaced before it can be published)
+- [ ] Legal pages (built 2026-09-29). The **Impressum is on hold by the
+      user's choice** (2026-10-05: they don't want to publish a private
+      address yet. Don't push for it). The **privacy policy** is needed since
+      2026-12-26: Google only lets the YouTube Analytics app leave "Testing"
+      with a privacy policy URL, so it can now be published on its own.
   - `modules/legal`, table `LegalSettings` (singleton, CHECK id = 1):
     operator name/street/postal code/city/country/email/phone, optional
     extra Impressum text (Markdown, en/de), privacy policy (Markdown,
-    en/de, up to 30,000 chars), `published`.
-  - `/admin/legal` (admin only). The zod schema's `superRefine` blocks
-    publishing while an operator field is empty or any text still contains
-    `TODO:`; the server action re-runs it.
+    en/de, up to 30,000 chars), `published` (Impressum) and
+    `privacyPublished` (2026-12-26, migration `privacy_published`).
+  - `/admin/legal` (admin only), one switch per page. The zod schema's
+    `superRefine` blocks the Impressum without the full address, and the
+    privacy policy without name, email and both texts, or while the page's
+    text still contains `TODO:`; the server action re-runs it.
+  - **The address stays private until the Impressum is public**:
+    `getPrivacy()` returns it only then, so a saved address can't leak
+    through the privacy page.
   - Public `/[locale]/imprint` (built from the operator fields: § 5 ECG /
     § 25 MedienG) and `/[locale]/privacy` (controller block + Markdown).
-    Both `notFound()` until published; not in the sitemap (it's built at
+    Each `notFound()` until published; not in the sitemap (it's built at
     build time, without the DB).
   - `SiteFooter` (new, in the `[locale]` layout): copyright, plus the two
     links once published. The inquiry form links to the policy then too.
@@ -1093,7 +1099,12 @@ SEO and security are built into every phase, not saved for the end.
     what the site actually does (Cloudflare, Turnstile, inquiry retention,
     hashed-IP rate limit, the one `NEXT_LOCALE` session cookie, theme in
     localStorage, self-hosted fonts, click-to-load Twitch/YouTube, no
-    tracking). TODO: markers for the hosting provider and log retention.
+    tracking, and since 2026-12-26 the YouTube Analytics connection with
+    what Google's user data and YouTube API policies require). TODO:
+    markers for the hosting provider, log retention and the Google sign-in
+    at auth.aboutselphy.com (same Google Cloud project, so the same consent
+    screen and policy URL). A changed draft must be pasted into
+    `/admin/legal` by hand: the seed never overwrites.
     `pnpm db:seed-legal` inserts it (insert-only, never publishes); it ran
     on 2026-09-28. **Update the draft when the site starts processing data
     differently** (analytics, new embeds, new forms).

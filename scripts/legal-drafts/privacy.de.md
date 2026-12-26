@@ -45,6 +45,20 @@ Nach dem Klick wird der Player der jeweiligen Plattform geladen und deine IP-Adr
 
 Rechtsgrundlage ist dein Start des Videos (Art. 6 Abs. 1 lit. a DSGVO).
 
+## YouTube Analytics (Google-Nutzerdaten)
+
+Dieser Abschnitt betrifft den Inhaber oder die Inhaberin des YouTube-Kanals von AboutSelphy, nicht die Besucherinnen und Besucher. Diese Website verwendet die YouTube API Services. Im Adminbereich kann das eigene Google-Konto des Kanals verbunden werden, damit das Mediakit zeigen kann, wer den Kanal ansieht. Besucherinnen und Besucher werden dafür nie gebeten, ein Google-Konto zu verbinden.
+
+- **Zugriff:** nur lesender Zugriff auf Berichte von YouTube Analytics (die Berechtigung yt-analytics.readonly) und nur für den Kanal von AboutSelphy. Wir rufen Altersgruppe, Geschlecht, Land und Gerätetyp der Zuschauerinnen und Zuschauer der letzten 90 Tage ab. YouTube stellt diese Daten nur zusammengefasst für den ganzen Kanal bereit, einzelne Personen sehen wir nie.
+- **Verwendung:** Die daraus berechneten Prozentwerte werden im Adminbereich und, falls eingeschaltet, im öffentlichen Mediakit angezeigt. Sie werden nicht für Werbung verwendet, nicht verkauft und nicht zum Trainieren von KI-Modellen genutzt.
+- **Speicherung:** Die Zugriffsberechtigung von Google (ein Refresh-Token) wird verschlüsselt in unserer Datenbank gespeichert. Die Prozentwerte werden mit dem Datum des Abrufs gespeichert.
+- **Weitergabe:** Abgesehen von den Prozentwerten im Mediakit werden keine Google-Nutzerdaten an Dritte weitergegeben.
+- **Zugriff beenden:** Beim Trennen im Adminbereich wird die Berechtigung bei Google widerrufen und das gespeicherte Token gelöscht. Der Zugriff kann auch jederzeit in den [Google-Sicherheitseinstellungen](https://security.google.com/settings/security/permissions) entzogen werden. Die gespeicherten Prozentwerte werden auf Anfrage an die oben genannte E-Mail-Adresse gelöscht.
+
+Unsere Nutzung von Informationen aus Google-APIs folgt der [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy) einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use). Außerdem gelten die [YouTube-Nutzungsbedingungen](https://www.youtube.com/t/terms) und die [Datenschutzerklärung von Google](https://policies.google.com/privacy).
+
+TODO: Die Anmeldung mit Google/YouTube auf auth.aboutselphy.com nutzt dasselbe Google-Projekt. Beschreiben, welche Kontodaten diese Anmeldung speichert und wie lange.
+
 ## Links zu anderen Websites
 
 Diese Website verlinkt auf Social-Media-Profile und Partner. Manche Partner-Links sind Empfehlungslinks. Wenn du einem Link folgst, gilt die Datenschutzerklärung der anderen Website.

@@ -45,6 +45,20 @@ After you click play, the player of the respective platform is loaded and your I
 
 The legal basis is your action of starting the video (Art. 6(1)(a) GDPR).
 
+## YouTube Analytics (Google user data)
+
+This section is about the owner of the AboutSelphy YouTube channel, not about visitors. This website uses YouTube API Services. In the admin area, the channel owner can connect their own Google account so that the media kit can show who watches the channel. Visitors are never asked to connect a Google account for this.
+
+- **Access:** read-only access to YouTube Analytics reports (the permission yt-analytics.readonly), and only for the AboutSelphy channel. We request the age group, gender, country and device type of viewers over the last 90 days. YouTube only provides these as totals for the whole channel, so we never see individual viewers.
+- **Use:** the resulting percentages are shown in the admin area and, if switched on, in the public media kit. They are not used for advertising, not sold and not used to train AI models.
+- **Storage:** the access permission from Google (a refresh token) is stored encrypted in our database. The percentages are stored with the date they were retrieved.
+- **Sharing:** apart from the percentages shown in the media kit, no Google user data is passed on to third parties.
+- **Ending access:** disconnecting in the admin area revokes the permission at Google and deletes the stored token. Access can also be withdrawn at any time in the [Google security settings](https://security.google.com/settings/security/permissions). The stored percentages are deleted on request to the email address above.
+
+Our use of information received from Google APIs follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. The [YouTube Terms of Service](https://www.youtube.com/t/terms) and the [Google Privacy Policy](https://policies.google.com/privacy) also apply.
+
+TODO: signing in with Google/YouTube at auth.aboutselphy.com uses the same Google project. Describe which account data that sign-in stores and for how long.
+
 ## Links to other websites
 
 This website links to social media profiles and partners. Some partner links are referral links. When you follow a link, the privacy policy of the other website applies.
