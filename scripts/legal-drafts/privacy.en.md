@@ -4,9 +4,9 @@ This website does not use analytics, tracking or advertising cookies, and it doe
 
 ## Hosting and server logs
 
-The website runs on a server operated by us. TODO: name the hosting provider and the country the server is located in.
+The website runs on a server that we operate ourselves and rent from the hosting provider netcup GmbH (Germany). The server is located in Nuremberg, Germany.
 
-When you open a page, the server technically processes your IP address, the date and time, the requested address, the browser identification (user agent) and the referring page. This is necessary to deliver the website and keep it secure (Art. 6(1)(f) GDPR). TODO: state how long server and proxy logs are kept (for example “deleted after 14 days”).
+When you open a page, the server technically processes your IP address, the date and time, the requested address, the browser identification (user agent) and the referring page. This is necessary to deliver the website and keep it secure (Art. 6(1)(f) GDPR). Server logs are deleted after 14 days.
 
 ## Cloudflare
 
@@ -56,8 +56,6 @@ This section is about the owner of the AboutSelphy YouTube channel, not about vi
 - **Ending access:** disconnecting in the admin area revokes the permission at Google and deletes the stored token. Access can also be withdrawn at any time in the [Google security settings](https://security.google.com/settings/security/permissions). The stored percentages are deleted on request to the email address above.
 
 Our use of information received from Google APIs follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. The [YouTube Terms of Service](https://www.youtube.com/t/terms) and the [Google Privacy Policy](https://policies.google.com/privacy) also apply.
-
-TODO: signing in with Google/YouTube at auth.aboutselphy.com uses the same Google project. Describe which account data that sign-in stores and for how long.
 
 ## Links to other websites
 

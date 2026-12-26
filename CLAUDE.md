@@ -1100,9 +1100,10 @@ SEO and security are built into every phase, not saved for the end.
     hashed-IP rate limit, the one `NEXT_LOCALE` session cookie, theme in
     localStorage, self-hosted fonts, click-to-load Twitch/YouTube, no
     tracking, and since 2026-12-26 the YouTube Analytics connection with
-    what Google's user data and YouTube API policies require). TODO:
-    markers for the hosting provider, log retention and the Google sign-in
-    at auth.aboutselphy.com (same Google Cloud project, so the same consent
+    what Google's user data and YouTube API policies require). Hosting
+    (netcup, Nuremberg) and log retention (14 days) come from the user
+    (2026-12-26). **Still missing**: the Google sign-in at
+    auth.aboutselphy.com (same Google Cloud project, so the same consent
     screen and policy URL). A changed draft must be pasted into
     `/admin/legal` by hand: the seed never overwrites.
     `pnpm db:seed-legal` inserts it (insert-only, never publishes); it ran

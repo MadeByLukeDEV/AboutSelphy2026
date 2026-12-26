@@ -4,9 +4,9 @@ Diese Website verwendet keine Analyse-, Tracking- oder Werbe-Cookies und erstell
 
 ## Hosting und Server-Logs
 
-Die Website läuft auf einem von uns betriebenen Server. TODO: Hosting-Anbieter und das Land des Serverstandorts nennen.
+Die Website läuft auf einem Server, den wir selbst betreiben und beim Hosting-Anbieter netcup GmbH (Deutschland) mieten. Der Server steht in Nürnberg, Deutschland.
 
-Beim Aufruf einer Seite verarbeitet der Server technisch bedingt deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die Browserkennung (User-Agent) und die zuvor besuchte Seite. Das ist nötig, um die Website auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO). TODO: angeben, wie lange Server- und Proxy-Logs aufbewahrt werden (z. B. „nach 14 Tagen gelöscht“).
+Beim Aufruf einer Seite verarbeitet der Server technisch bedingt deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die Browserkennung (User-Agent) und die zuvor besuchte Seite. Das ist nötig, um die Website auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO). Server-Logs werden nach 14 Tagen gelöscht.
 
 ## Cloudflare
 
@@ -56,8 +56,6 @@ Dieser Abschnitt betrifft den Inhaber oder die Inhaberin des YouTube-Kanals von 
 - **Zugriff beenden:** Beim Trennen im Adminbereich wird die Berechtigung bei Google widerrufen und das gespeicherte Token gelöscht. Der Zugriff kann auch jederzeit in den [Google-Sicherheitseinstellungen](https://security.google.com/settings/security/permissions) entzogen werden. Die gespeicherten Prozentwerte werden auf Anfrage an die oben genannte E-Mail-Adresse gelöscht.
 
 Unsere Nutzung von Informationen aus Google-APIs folgt der [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy) einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use). Außerdem gelten die [YouTube-Nutzungsbedingungen](https://www.youtube.com/t/terms) und die [Datenschutzerklärung von Google](https://policies.google.com/privacy).
-
-TODO: Die Anmeldung mit Google/YouTube auf auth.aboutselphy.com nutzt dasselbe Google-Projekt. Beschreiben, welche Kontodaten diese Anmeldung speichert und wie lange.
 
 ## Links zu anderen Websites
 
