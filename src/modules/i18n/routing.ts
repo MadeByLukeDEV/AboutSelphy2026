@@ -9,6 +9,10 @@ export const routing = defineRouting({
   locales: ["de", "en"],
   defaultLocale: "en",
   localePrefix: "always",
+  // No hreflang `Link` header: it always names the unprefixed URL as
+  // x-default, which contradicts localeAlternates() (the page heads and the
+  // sitemap already carry the hreflang links).
+  alternateLinks: false,
 });
 
 export type Locale = (typeof routing.locales)[number];

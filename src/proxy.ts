@@ -8,6 +8,22 @@ import { canAccessDashboard } from "@/modules/auth/roles";
 
 const handleI18n = createIntlMiddleware(routing);
 
+// next-intl redirects unprefixed URLs ("/" -> "/en") with a 307. Google keeps
+// the *source* of a temporary redirect as the canonical URL, so "/" was
+// indexed instead of "/en". A client that states no language (no
+// Accept-Language, no locale cookie: Googlebot and most crawlers) always
+// gets the default locale, so for it the move really is permanent: 308.
+// Browsers always send Accept-Language and keep the 307, because a cached
+// permanent redirect would pin them to one language.
+function permanentWithoutLanguage(request: NextRequest, response: NextResponse) {
+  const statesLanguage =
+    request.headers.has("accept-language") || request.cookies.has("NEXT_LOCALE");
+  if (response.status !== 307 || statesLanguage) return response;
+  const permanent = new NextResponse(null, { status: 308, headers: response.headers });
+  permanent.headers.set("Vary", "Accept-Language, Cookie");
+  return permanent;
+}
+
 const CSP_HEADER = "Content-Security-Policy";
 
 // The staff area: not locale-prefixed, behind central auth.
@@ -23,8 +39,8 @@ function isAdminPath(pathname: string) {
 //    login (auth.aboutselphy.com), which returns them here afterwards. This
 //    is only the first gate -- admin pages and every Server Action check
 //    again (src/modules/auth/guards.ts), since prefetches skip the proxy.
-// 3. Public pages: locale detection/redirects ("/" → "/de" or "/en") and
-//    hreflang Link headers (next-intl). next-intl copies the request headers
+// 3. Public pages: locale detection/redirects ("/" → "/de" or "/en",
+//    next-intl). next-intl copies the request headers
 //    into the response it forwards, so the nonce survives.
 // Static security headers (HSTS, nosniff, ...) live in next.config.ts.
 export async function proxy(request: NextRequest) {
@@ -50,7 +66,10 @@ export async function proxy(request: NextRequest) {
       response = NextResponse.next({ request: { headers: requestHeaders } });
     }
   } else {
-    response = handleI18n(new NextRequest(request, { headers: requestHeaders }));
+    response = permanentWithoutLanguage(
+      request,
+      handleI18n(new NextRequest(request, { headers: requestHeaders })),
+    );
   }
 
   response.headers.set(CSP_HEADER, csp);

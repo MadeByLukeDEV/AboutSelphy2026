@@ -16,12 +16,10 @@ export function localeAlternates(
   for (const l of routing.locales) {
     languages[l] = getPathname({ locale: l, href });
   }
-  // x-default is the unprefixed URL: the proxy redirects it by the
-  // visitor's language, which is exactly what x-default is for. Matches the
-  // hreflang Link header next-intl's middleware sends.
-  const defaultPath = getPathname({ locale: routing.defaultLocale, href });
-  languages["x-default"] =
-    defaultPath.slice(`/${routing.defaultLocale}`.length) || "/";
+  // x-default is the default locale's page, not the unprefixed URL: that one
+  // only redirects, and listing it here told Google it was a page of its
+  // own ("/" was indexed instead of "/en", Search Console 2026-12-28).
+  languages["x-default"] = languages[routing.defaultLocale];
 
   return {
     canonical: getPathname({ locale, href }),
