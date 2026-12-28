@@ -7,6 +7,21 @@ export function personId(siteUrl: string) {
   return `${siteUrl}/#person`;
 }
 
+/**
+ * The Person as author/organizer/performer on pages that don't carry the
+ * full Person object (only the home page does). Google doesn't resolve a
+ * bare `@id` across pages and reports "Invalid object type", so the type
+ * and name are repeated here.
+ */
+function personRef(siteUrl: string) {
+  return {
+    "@type": "Person",
+    "@id": personId(siteUrl),
+    name: "AboutSelphy",
+    url: siteUrl,
+  };
+}
+
 export function websiteId(siteUrl: string) {
   return `${siteUrl}/#website`;
 }
@@ -71,6 +86,7 @@ export function profilePageSchema(options: {
 /** schema.org VideoObject for a YouTube video/Short (permanent URLs only). */
 export function videoSchema(video: {
   name: string;
+  description: string;
   url: string;
   embedUrl: string;
   thumbnailUrl: string;
@@ -83,6 +99,7 @@ export function videoSchema(video: {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: video.name,
+    description: video.description,
     url: video.url,
     embedUrl: video.embedUrl,
     thumbnailUrl: video.thumbnailUrl,
@@ -93,7 +110,7 @@ export function videoSchema(video: {
       interactionType: { "@type": "WatchAction" },
       userInteractionCount: video.views,
     },
-    author: { "@id": personId(video.siteUrl) },
+    author: personRef(video.siteUrl),
   };
 }
 
@@ -121,8 +138,8 @@ export function streamEventSchema(event: {
     eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
     location: { "@type": "VirtualLocation", url: event.twitchUrl },
     image: event.image,
-    organizer: { "@id": personId(event.siteUrl) },
-    performer: { "@id": personId(event.siteUrl) },
+    organizer: personRef(event.siteUrl),
+    performer: personRef(event.siteUrl),
     isAccessibleForFree: true,
   };
 }

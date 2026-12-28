@@ -708,6 +708,7 @@
     "youtubeHeading": "Auf YouTube",
     "videosHeading": "Videos",
     "shortsHeading": "Shorts",
+    "videoDescription": "{title} – ein YouTube-Video von AboutSelphy, veröffentlicht am {date, date, long}.",
     "play": "Abspielen: {title}",
     "playLive": "Livestream abspielen",
     "views": "{count, plural, one {# Aufruf} other {# Aufrufe}}",

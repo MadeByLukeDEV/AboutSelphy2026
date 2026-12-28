@@ -56,6 +56,10 @@ export default async function StreamsPage({
         data={[...media.videos, ...media.shorts].map((video) =>
           videoSchema({
             name: video.title,
+            description: t("videoDescription", {
+              title: video.title,
+              date: video.publishedAt,
+            }),
             url: video.url,
             embedUrl: embedUrl(video, parentHost),
             thumbnailUrl: video.thumbnailUrl,
