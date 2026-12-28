@@ -284,11 +284,15 @@ brand.
   - Every `[locale]` page and layout calls `setRequestLocale(locale)` before
     using translations, or it silently turns dynamic.
   - `src/proxy.ts` runs next-intl's middleware. `/` redirects by the
-    `NEXT_LOCALE` cookie, then `Accept-Language`, then `en`. It also sends
-    hreflang `Link` headers.
+    `NEXT_LOCALE` cookie, then `Accept-Language`, then `en`. The redirect is
+    a 307, but a **308** for clients that state no language (no
+    `Accept-Language`, no cookie: Googlebot). Google keeps the source of a
+    temporary redirect as the canonical URL and indexed `/` instead of
+    `/en` (Search Console, 2026-12-28). `alternateLinks: false`: next-intl's
+    hreflang `Link` header would name `/` as x-default again.
   - Every public page's `generateMetadata` returns
     `alternates: localeAlternates(locale, "/path")` (canonical + `de`/`en` +
-    `x-default` → the unprefixed URL).
+    `x-default` → the `/en` page, never the redirecting unprefixed URL).
   - Internal links use `Link`/`useRouter` from `@/modules/i18n`, not
     `next/*`.
   - Routes outside `[locale]` (the future `/admin`) have no locale segment.
@@ -390,6 +394,11 @@ checks before it's considered done.
   `VideoObject` for embedded videos, `Event` for schedule entries, and
   `BreadcrumbList`. Render it as `<script type="application/ld+json">` with
   `<` escaped (see Security). Validate with Google's Rich Results Test.
+  - A bare `{ "@id": … }` only works on the page that defines the object
+    (the Person: home). Elsewhere use `personRef()` (type + name), or
+    Search Console reports "Invalid object type" (2026-12-28).
+  - `VideoObject.description` is built from title and date
+    (`Streams.videoDescription`): the sync doesn't store YouTube's own text.
 - **OG images**: `opengraph-image.tsx` with `next/og` per page. Give
   `/mediakit` its own card showing live headline numbers, since sponsors share
   that link. Satori gotchas: flexbox only, every element needs
@@ -1127,8 +1136,7 @@ SEO and security are built into every phase, not saved for the end.
     (not counting) media kit headline, which is its LCP element.
   - **Measuring locally**: build and start with
     `NEXT_PUBLIC_SITE_URL=http://localhost:3005`, or the SEO "canonical"
-    audit fails (canonical from the env, hreflang Link header from the
-    request host). Chromium from Playwright via `CHROME_PATH`, then
+    audit fails (canonical from the env). Chromium from Playwright via `CHROME_PATH`, then
     `npx -y lighthouse@13.5.0 ... --output=json`.
   - Streams accessibility 96: axe measures `.reveal` cards that are
     mid-fade at the bottom edge. Real visitors see them opaque in view.
